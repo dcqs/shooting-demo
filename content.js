@@ -16,6 +16,20 @@ window.SITE_CONFIG = {
   heroSubtitle: "一段展示核心动作与流程的实战演示",
   videoSrc: "assets/shooting-demo.mp4",
   downloadName: "射击demo.mp4",
+
+  // 更多演示：新增视频只要往这个数组里加一条，页面会自动多出一个演示区块
+  extraVideos: [
+    {
+      id: "robot",
+      eyebrow: "DEMO 02 · 平台跳跃",
+      title: "平台跳跃机器人演示",
+      desc: "StackOBot 在浮空岛场景中的移动与跳跃展示，用于验证角色操控、镜头跟随与关卡节奏。",
+      src: "assets/robot-demo.mp4",
+      poster: "assets/poster-robot.jpg",
+      downloadName: "平台跳跃机器人视频演示.mp4",
+      meta: ["🤖 StackOBot", "⏱ 1 分 37 秒", "🎞 MP4 视频"],
+    },
+  ],
 };
 
 // 初始内容块（首次打开时加载；管理员在本地编辑后会以本地存储为准）

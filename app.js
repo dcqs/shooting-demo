@@ -536,6 +536,62 @@ function initUX() {
   }
 }
 
+/* ---------- 渲染：更多演示 ----------
+ * 数据来自 content.js 的 SITE_CONFIG.extraVideos，与内容块系统相互独立，
+ * 因此不受 localStorage 里旧编辑数据的影响。
+ */
+function renderExtraVideos() {
+  const list = document.getElementById("demoList");
+  const section = document.getElementById("demos");
+  if (!list || !section) return;
+
+  const items = (window.SITE_CONFIG && window.SITE_CONFIG.extraVideos) || [];
+  if (!items.length) { section.hidden = true; return; }
+
+  list.innerHTML = items.map((d) => {
+    const meta = (d.meta || []).map((m) => `<li>${esc(m)}</li>`).join("");
+    return `<article class="demo">
+      <header class="demo__head">
+        ${d.eyebrow ? `<p class="demo__eyebrow">${esc(d.eyebrow)}</p>` : ""}
+        <h3 class="demo__title">${esc(d.title || "演示视频")}</h3>
+        ${d.desc ? `<p class="demo__desc">${esc(d.desc)}</p>` : ""}
+      </header>
+      <div class="player">
+        <div class="player__frame">
+          <video class="player__video" controls preload="metadata" playsinline${d.poster ? ` poster="${esc(d.poster)}"` : ""}>
+            <source src="${esc(d.src)}" type="video/mp4" />
+            您的浏览器不支持 video 标签，请使用现代浏览器打开。
+          </video>
+          <div class="player__loading"><span class="spinner"></span>视频加载中…</div>
+        </div>
+        <div class="player__bar">
+          <a class="btn btn--accent" href="${esc(d.src)}" download="${esc(d.downloadName || "")}">⬇ 下载视频</a>
+          <button class="btn btn--ghost" data-fullscreen type="button">⛶ 全屏播放</button>
+        </div>
+      </div>
+      ${meta ? `<ul class="hero__meta">${meta}</ul>` : ""}
+    </article>`;
+  }).join("");
+
+  // 加载提示：可播放后淡出
+  list.querySelectorAll("video").forEach((v) => {
+    const box = v.parentElement.querySelector(".player__loading");
+    if (!box) return;
+    const hide = () => box.classList.add("is-hidden");
+    ["loadeddata", "canplay", "error"].forEach((ev) => v.addEventListener(ev, hide, { once: true }));
+  });
+
+  // 全屏（事件委托）
+  list.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-fullscreen]");
+    if (!btn) return;
+    const v = btn.closest(".player").querySelector("video");
+    if (!v) return;
+    if (v.requestFullscreen) v.requestFullscreen();
+    else if (v.webkitRequestFullscreen) v.webkitRequestFullscreen();
+  });
+}
+
 /* ---------- 应用站点配置 ---------- */
 function applyConfig() {
   const c = window.SITE_CONFIG || {};
@@ -556,6 +612,7 @@ window.__hashStr = hashStr;
 
 /* ---------- 启动 ---------- */
 applyConfig();
+renderExtraVideos();
 render();
 bindEvents();
 initUX();

@@ -18,6 +18,7 @@
       <nav class="nav__links">
         <a href="#video" class="nav__link">视频</a>
         <a href="#intro" class="nav__link">简介</a>
+        <a href="#demos" class="nav__link">更多演示</a>
         <a href="#content" class="nav__link">更多内容</a>
       </nav>
       <div class="nav__admin">
@@ -74,6 +75,15 @@
           </p>
         </div>
       </div>
+    </section>
+
+    <!-- 更多演示：由 content.js 的 SITE_CONFIG.extraVideos 渲染 -->
+    <section class="demos" id="demos">
+      <div class="section__head">
+        <h2 class="section__title">更多演示</h2>
+        <p class="section__desc">同站收录的其他演示视频。</p>
+      </div>
+      <div class="demo-list" id="demoList"><!-- 演示由 app.js 注入 --></div>
     </section>
 
     <!-- 动态内容区：所有可扩展内容都在这里渲染 -->

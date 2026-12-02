@@ -193,6 +193,22 @@ body {
 .section__title { font-size: 24px; margin: 0 0 6px; }
 .section__desc { color: var(--muted); margin: 0; max-width: 760px; }
 
+/* ---------- 更多演示 ---------- */
+.demos { padding: 26px 0 34px; }
+.demo-list {
+  max-width: var(--maxw); margin: 0 auto; padding: 0 20px;
+  display: grid; gap: 46px;
+}
+.demo { text-align: center; }
+.demo__head { margin: 0 auto 20px; max-width: 760px; }
+.demo__eyebrow {
+  letter-spacing: 5px; font-size: 11px; color: var(--accent-2);
+  font-weight: 600; margin: 0 0 8px;
+}
+.demo__title { font-size: clamp(20px, 3.4vw, 28px); margin: 0 0 8px; font-weight: 700; }
+.demo__desc { color: var(--muted); margin: 0; font-size: 15px; line-height: 1.7; }
+.demo .player { max-width: 880px; }
+
 /* ---------- 简介卡片 ---------- */
 .intro { padding: 24px 20px; max-width: var(--maxw); margin: 0 auto; }
 .intro__card {
