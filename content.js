@@ -29,6 +29,16 @@ window.SITE_CONFIG = {
       downloadName: "平台跳跃机器人视频演示.mp4",
       meta: ["🤖 StackOBot", "⏱ 1 分 37 秒", "🎞 MP4 视频"],
     },
+    {
+      id: "twin",
+      eyebrow: "DEMO 03 · 数字孪生",
+      title: "智慧园区数字孪生演示",
+      desc: "以 3D 场景还原园区建筑与设施，叠加人员、能耗、安防等运行数据，展示数字孪生在园区管理中的可视化能力。",
+      src: "assets/twin-demo.mp4",
+      poster: "assets/poster-twin.jpg",
+      downloadName: "智慧园区数字孪生演示.mp4",
+      meta: ["🏙 智慧园区", "⏱ 4 分 09 秒", "🎞 MP4 视频"],
+    },
   ],
 };
 
