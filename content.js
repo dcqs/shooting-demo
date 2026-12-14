@@ -20,8 +20,18 @@ window.SITE_CONFIG = {
   // 更多演示：新增视频只要往这个数组里加一条，页面会自动多出一个演示区块
   extraVideos: [
     {
+      id: "boss",
+      eyebrow: "DEMO 02 · BOSS 战",
+      title: "Boss 战演示",
+      desc: "第三人称视角下的 Boss 对战演示，展示锁定、走位、闪避与近战连击的战斗节奏。",
+      src: "assets/boss-demo.mp4",
+      poster: "assets/poster-boss.jpg",
+      downloadName: "boss战.mp4",
+      meta: ["⚔️ Boss 战", "⏱ 1 分 01 秒", "🎞 MP4 视频"],
+    },
+    {
       id: "robot",
-      eyebrow: "DEMO 02 · 平台跳跃",
+      eyebrow: "DEMO 03 · 平台跳跃",
       title: "平台跳跃机器人演示",
       desc: "StackOBot 在浮空岛场景中的移动与跳跃展示，用于验证角色操控、镜头跟随与关卡节奏。",
       src: "assets/robot-demo.mp4",
@@ -31,7 +41,7 @@ window.SITE_CONFIG = {
     },
     {
       id: "twin",
-      eyebrow: "DEMO 03 · 数字孪生",
+      eyebrow: "DEMO 04 · 数字孪生",
       title: "智慧园区数字孪生演示",
       desc: "以 3D 场景还原园区建筑与设施，叠加人员、能耗、安防等运行数据，展示数字孪生在园区管理中的可视化能力。",
       src: "assets/twin-demo.mp4",
